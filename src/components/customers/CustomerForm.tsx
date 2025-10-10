@@ -114,7 +114,8 @@ const CustomerForm: React.FC<CustomerFormProps> = ({ isEditing = false }) => {
           taxNumber: formData.taxNumber,
           address: formData.address,
           city: formData.city,
-          country: formData.country
+          country: formData.country,
+          userId: formData.userId 
         };
         await updateCustomer(id, updateData);
         setSuccess('Customer updated successfully!');
@@ -126,7 +127,7 @@ const CustomerForm: React.FC<CustomerFormProps> = ({ isEditing = false }) => {
           address: formData.address,
           city: formData.city,
           country: formData.country,
-          userId: '' // Send empty userId when adding
+          userId: formData.userId
         };
         await addCustomer(addData);
         setSuccess('Customer added successfully!');
