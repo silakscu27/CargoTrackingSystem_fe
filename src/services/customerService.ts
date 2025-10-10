@@ -50,30 +50,28 @@ export const getAllCustomers = async (): Promise<Customer[]> => {
 // Get customer by ID
 export const getCustomerById = async (id: string): Promise<Customer> => {
   try {
-    const response = await apiClient.get<{ data: Customer }>(`${CUSTOMERS_ENDPOINT}/${id}`);
+    const response = await apiClient.get<{ data: Customer }>(`${CUSTOMERS_ENDPOINT}/GetById/${id}`);
     return response.data.data;
   } catch (error: any) {
     console.error(`Error in getCustomerById (${id}):`, error.response?.data || error.message);
     if (error.response) {
       if (error.response.status === 404) {
-        // Customer not found - throw specific error
         throw new Error('Customer not found');
       }
       throw new Error(`Server error: ${error.response.status} - ${JSON.stringify(error.response.data)}`);
     } else if (error.request) {
-      // Request was made but no response received
       throw new Error('Network error: Unable to reach the server. Please check if the backend is running.');
     } else {
-      // Something else happened
       throw new Error(`Request failed: ${error.message}`);
     }
   }
 };
 
+
 // Add a new customer
 export const addCustomer = async (customer: Omit<Customer, 'id' | 'createdAt'>): Promise<Customer> => {
   try {
-    const response = await apiClient.post<{ data: Customer }>(`${CUSTOMERS_ENDPOINT}/Add`, customer);
+    const response = await apiClient.post<{ data: Customer }>(`${CUSTOMERS_ENDPOINT}/Create`, customer);
     return response.data.data;
   } catch (error: any) {
     console.error('Error in addCustomer:', error.response?.data || error.message);
@@ -89,24 +87,24 @@ export const addCustomer = async (customer: Omit<Customer, 'id' | 'createdAt'>):
   }
 };
 
-// Update an existing customer
-export const updateCustomer = async (id: string, customer: Partial<Omit<Customer, 'id' | 'createdAt'>>): Promise<Customer> => {
+export const updateCustomer = async (
+  id: string, 
+  customer: Partial<Omit<Customer, 'id' | 'createdAt'>>
+): Promise<Customer> => {
   try {
-    const response = await apiClient.put<{ data: Customer }>(`${CUSTOMERS_ENDPOINT}/Update?id=${id}`, customer);
+    const payload = { id, ...customer };
+    const response = await apiClient.put<{ data: Customer }>(
+      `${CUSTOMERS_ENDPOINT}/Update`,
+      payload
+    );
     return response.data.data;
   } catch (error: any) {
     console.error(`Error in updateCustomer (${id}):`, error.response?.data || error.message);
     if (error.response) {
-      if (error.response.status === 404) {
-        // Customer not found - throw specific error
-        throw new Error('Customer not found');
-      }
       throw new Error(`Server error: ${error.response.status} - ${JSON.stringify(error.response.data)}`);
     } else if (error.request) {
-      // Request was made but no response received
       throw new Error('Network error: Unable to reach the server. Please check if the backend is running.');
     } else {
-      // Something else happened
       throw new Error(`Request failed: ${error.message}`);
     }
   }
