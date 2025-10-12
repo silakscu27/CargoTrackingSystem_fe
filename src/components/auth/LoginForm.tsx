@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 
-const LoginForm: React.FC = () => {
+const LoginForm: React.FC<{ onLoginSuccess?: () => void }> = ({ onLoginSuccess }) => {
   const navigate = useNavigate();
   const [emailOrUserName, setEmailOrUserName] = useState('');
   const [password, setPassword] = useState('');
@@ -31,6 +31,15 @@ const LoginForm: React.FC = () => {
     // Token kaydet
     localStorage.setItem('token', data.data.token);
     localStorage.setItem('refreshToken', data.data.refreshToken);
+    
+    // Debug log to verify token is saved
+    console.log('Token saved:', data.data.token);
+    console.log('Token in localStorage:', localStorage.getItem('token'));
+
+    // Notify parent component of successful login
+    if (onLoginSuccess) {
+      onLoginSuccess();
+    }
 
     // Başarılı login → yönlendir
     navigate('/customers');
@@ -66,6 +75,7 @@ const LoginForm: React.FC = () => {
             onChange={e => setEmailOrUserName(e.target.value)}
             className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
             placeholder="Enter email or username"
+            required
           />
         </div>
 
@@ -79,6 +89,7 @@ const LoginForm: React.FC = () => {
             onChange={e => setPassword(e.target.value)}
             className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
             placeholder="Enter password"
+            required
           />
         </div>
 
