@@ -4,6 +4,10 @@ import CustomerList from './components/customers/CustomerList';
 import CustomerForm from './components/customers/CustomerForm';
 import CustomerDetail from './components/customers/CustomerDetail';
 import LoginForm from './components/auth/LoginForm';
+// Add imports for shipment components
+import ShipmentList from './components/shipments/ShipmentList';
+import ShipmentForm from './components/shipments/ShipmentForm';
+import ShipmentDetail from './components/shipments/ShipmentDetail';
 
 const App: React.FC = () => {
   // Login durumunu state ile yönet
@@ -48,6 +52,9 @@ const App: React.FC = () => {
               <div className="space-x-4">
                 <Link to="/customers" className="hover:text-gray-200">Customers</Link>
                 <Link to="/customers/add" className="hover:text-gray-200">Add Customer</Link>
+                {/* Add shipment navigation links */}
+                <Link to="/shipments" className="hover:text-gray-200">Shipments</Link>
+                <Link to="/shipments/add" className="hover:text-gray-200">Add Shipment</Link>
                 <button
                   onClick={handleLogout}
                   className="bg-red-500 hover:bg-red-700 text-white font-semibold py-1 px-3 rounded"
@@ -79,6 +86,12 @@ const App: React.FC = () => {
             <Route path="/customers/add" element={isLoggedIn ? <CustomerForm /> : <Navigate to="/login" replace />} />
             <Route path="/customers/edit/:id" element={isLoggedIn ? <CustomerForm isEditing /> : <Navigate to="/login" replace />} />
             <Route path="/customers/:id" element={isLoggedIn ? <CustomerDetail /> : <Navigate to="/login" replace />} />
+
+            {/* Shipment routes */}
+            <Route path="/shipments" element={isLoggedIn ? <ShipmentList /> : <Navigate to="/login" replace />} />
+            <Route path="/shipments/add" element={isLoggedIn ? <ShipmentForm /> : <Navigate to="/login" replace />} />
+            <Route path="/shipments/edit/:id" element={isLoggedIn ? <ShipmentForm isEditing /> : <Navigate to="/login" replace />} />
+            <Route path="/shipments/:id" element={isLoggedIn ? <ShipmentDetail /> : <Navigate to="/login" replace />} />
 
             {/* Fallback */}
             <Route path="*" element={<Navigate to={isLoggedIn ? "/customers" : "/login"} replace />} />
