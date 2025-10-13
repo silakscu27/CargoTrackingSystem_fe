@@ -9,6 +9,11 @@ import ShipmentList from './components/shipments/ShipmentList';
 import ShipmentForm from './components/shipments/ShipmentForm';
 import ShipmentDetail from './components/shipments/ShipmentDetail';
 
+// Add imports for warehouse components
+import WarehouseList from './components/warehouses/WarehouseList';
+import WarehouseForm from './components/warehouses/WarehouseForm';
+import WarehouseDetail from './components/warehouses/WarehouseDetail';
+
 const App: React.FC = () => {
   // Login durumunu state ile yönet
   const [isLoggedIn, setIsLoggedIn] = useState<boolean>(false);
@@ -55,6 +60,9 @@ const App: React.FC = () => {
                 {/* Add shipment navigation links */}
                 <Link to="/shipments" className="hover:text-gray-200">Shipments</Link>
                 <Link to="/shipments/add" className="hover:text-gray-200">Add Shipment</Link>
+                {/* Add warehouse navigation links */}
+                <Link to="/warehouses" className="hover:text-gray-200">Warehouses</Link>
+                <Link to="/warehouses/add" className="hover:text-gray-200">Add Warehouse</Link>
                 <button
                   onClick={handleLogout}
                   className="bg-red-500 hover:bg-red-700 text-white font-semibold py-1 px-3 rounded"
@@ -92,6 +100,12 @@ const App: React.FC = () => {
             <Route path="/shipments/add" element={isLoggedIn ? <ShipmentForm /> : <Navigate to="/login" replace />} />
             <Route path="/shipments/edit/:id" element={isLoggedIn ? <ShipmentForm isEditing /> : <Navigate to="/login" replace />} />
             <Route path="/shipments/:id" element={isLoggedIn ? <ShipmentDetail /> : <Navigate to="/login" replace />} />
+
+            {/* Warehouse routes */}
+            <Route path="/warehouses" element={isLoggedIn ? <WarehouseList /> : <Navigate to="/login" replace />} />
+            <Route path="/warehouses/add" element={isLoggedIn ? <WarehouseForm /> : <Navigate to="/login" replace />} />
+            <Route path="/warehouses/edit/:id" element={isLoggedIn ? <WarehouseForm isEditing /> : <Navigate to="/login" replace />} />
+            <Route path="/warehouses/:id" element={isLoggedIn ? <WarehouseDetail /> : <Navigate to="/login" replace />} />
 
             {/* Fallback */}
             <Route path="*" element={<Navigate to={isLoggedIn ? "/customers" : "/login"} replace />} />
